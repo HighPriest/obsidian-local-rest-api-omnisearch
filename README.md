@@ -90,7 +90,7 @@ An authenticated `GET /` on the host includes this plugin's state under
 `state["local-rest-api-omnisearch"]`:
 
 ```json
-{ "version": "1.0.0", "omnisearch": "ready" }
+{ "version": "1.1.0", "omnisearch": "ready" }
 ```
 
 `omnisearch` is `unavailable` (Omnisearch is not enabled), `indexing` (searches answer `503`
