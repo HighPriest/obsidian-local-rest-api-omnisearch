@@ -1,0 +1,9 @@
+{
+	"id": "local-rest-api-omnisearch",
+	"name": "Local REST API: Omnisearch",
+	"version": "0.1.0",
+	"minAppVersion": "1.13.1",
+	"description": "Search the vault with Omnisearch through Local REST API and its MCP server.",
+	"author": "HighPriest",
+	"isDesktopOnly": true
+}

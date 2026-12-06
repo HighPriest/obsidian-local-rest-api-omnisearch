@@ -1,0 +1,58 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.x"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify
+        run: |
+          npm test
+          npm run format:check
+
+      - name: Build
+        run: npm run build
+
+      - name: Check the tag matches the manifest version
+        run: |
+          tag="${GITHUB_REF#refs/tags/}"
+          version="$(node -p "require('./manifest.json').version")"
+          if [ "$tag" != "$version" ]; then
+            echo "Tag $tag does not match manifest version $version." >&2
+            exit 1
+          fi
+
+      # The zip holds the plugin's folder, so extracting it into .obsidian/plugins/ installs it.
+      - name: Bundle the plugin folder
+        run: |
+          tag="${GITHUB_REF#refs/tags/}"
+          id="$(node -p "require('./manifest.json').id")"
+          mkdir -p "dist/$id"
+          cp main.js manifest.json "dist/$id/"
+          if [ -f styles.css ]; then cp styles.css "dist/$id/"; fi
+          (cd dist && zip -r "$id-$tag.zip" "$id")
+          echo "BUNDLE=dist/$id-$tag.zip" >> "$GITHUB_ENV"
+
+      - name: Create a draft release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          tag="${GITHUB_REF#refs/tags/}"
+          gh release create "$tag" --title "$tag" --draft "$BUNDLE" main.js manifest.json
