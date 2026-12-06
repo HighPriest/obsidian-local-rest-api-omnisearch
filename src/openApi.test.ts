@@ -4,7 +4,9 @@ import { OMNISEARCH_OPENAPI, registerOpenApi } from "./openApi";
 import { SEARCH_PATH } from "./routes";
 import { SearchErrorCode } from "./searchApiError";
 import { searchInputShape } from "./searchInput";
+import { toSearchResultDto } from "./searchResultDto";
 import { FakeHost } from "./testing/fakeHost";
+import { makeResult } from "./testing/fakeOmnisearch";
 
 /** Schemas the host's own spec provides, which the description may reference. */
 const HOST_SCHEMAS = new Set(["Error"]);
@@ -25,6 +27,14 @@ describe("OMNISEARCH_OPENAPI", () => {
 		const names = (operation.parameters as Json[]).map((parameter) => parameter.name);
 
 		expect(names).toEqual(Object.keys(searchInputShape));
+	});
+
+	test("documents every field of a search result, all of them required", () => {
+		const schema = OMNISEARCH_OPENAPI.components?.schemas?.OmnisearchResult ?? {};
+		const fields = Object.keys(toSearchResultDto(makeResult())).sort();
+
+		expect(Object.keys(schema.properties as Json).sort()).toEqual(fields);
+		expect([...(schema.required as string[])].sort()).toEqual(fields);
 	});
 
 	test("resolves every $ref to one of its own schemas or the host's", () => {

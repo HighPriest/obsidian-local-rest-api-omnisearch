@@ -67,13 +67,15 @@ The response:
       "score": 41.2,
       "foundWords": ["garden", "tomato"],
       "matches": [{ "match": "tomato", "offset": 318 }],
+      "matchCount": 1,
       "excerpt": "…plant the tomato seedlings after the last frost…"
     }
   ]
 }
 ```
 
-`total` counts every result before `limit`. `excerpt` is plain text around the best match. The
+`total` counts every result before `limit`. `matches` holds at most the first 10 matches, best
+first, and `matchCount` counts all of them. `excerpt` is plain text around the best match. The
 route is documented in the host's OpenAPI spec (`/openapi.yaml`) under the **Omnisearch** tag.
 
 ## MCP tool

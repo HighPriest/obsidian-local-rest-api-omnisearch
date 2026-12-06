@@ -6,6 +6,7 @@ import type {
 
 import { SEARCH_PATH } from "./routes";
 import { DEFAULT_LIMIT, MAX_LIMIT, QUERY_DESCRIPTION } from "./searchInput";
+import { MAX_MATCHES } from "./searchResultDto";
 
 export const OMNISEARCH_TAG = "Omnisearch";
 
@@ -19,7 +20,7 @@ function errorResponse(description: string): OpenApiObject {
 
 const searchResult: OpenApiObject = {
 	type: "object",
-	required: ["path", "basename", "score", "foundWords", "matches", "excerpt"],
+	required: ["path", "basename", "score", "foundWords", "matches", "matchCount", "excerpt"],
 	properties: {
 		path: { type: "string", description: "Vault path of the file." },
 		basename: { type: "string", description: "File name without its extension." },
@@ -31,6 +32,8 @@ const searchResult: OpenApiObject = {
 		},
 		matches: {
 			type: "array",
+			maxItems: MAX_MATCHES,
+			description: `The first ${MAX_MATCHES} matches, in Omnisearch's order, best first.`,
 			items: {
 				type: "object",
 				required: ["match", "offset"],
@@ -40,6 +43,7 @@ const searchResult: OpenApiObject = {
 				},
 			},
 		},
+		matchCount: { type: "integer", description: "All matches in the file, before the cap." },
 		excerpt: {
 			type: "string",
 			description: "Plain text around the best match, up to about 400 characters.",

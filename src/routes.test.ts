@@ -37,6 +37,7 @@ describe("GET /omnisearch/", () => {
 					score: 12.5,
 					foundWords: ["tomato"],
 					matches: [{ match: "tomato", offset: 42 }],
+					matchCount: 1,
 					excerpt: "Salt & pepper\ntomato",
 				},
 			],
