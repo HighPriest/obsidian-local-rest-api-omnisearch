@@ -133,7 +133,7 @@ export function registerOpenApi(api: LocalRestApiPublicApi): void {
 		api.addOpenApiDescription(OMNISEARCH_OPENAPI);
 	} catch (error) {
 		console.warn(
-			"Local REST API: Omnisearch could not publish its OpenAPI description.",
+			"Local REST API + Omnisearch could not publish its OpenAPI description.",
 			error,
 		);
 	}

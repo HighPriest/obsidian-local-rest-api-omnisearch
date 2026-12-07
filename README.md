@@ -1,4 +1,4 @@
-# Local REST API: Omnisearch
+# Local REST API + Omnisearch
 
 An Obsidian plugin that adds [Omnisearch](https://github.com/scambier/obsidian-omnisearch) search
 to [Local REST API with MCP](https://github.com/coddingtonbear/obsidian-local-rest-api), as a REST
@@ -22,7 +22,7 @@ If the installed Local REST API is too old, a notice says which version to updat
 
 1. From the latest [release](../../releases), download `local-rest-api-omnisearch-<version>.zip`.
 2. Extract it into `<vault>/.obsidian/plugins/`. It holds the `local-rest-api-omnisearch` folder.
-3. In Obsidian, reload plugins and enable **Local REST API: Omnisearch**.
+3. In Obsidian, reload plugins and enable **Local REST API + Omnisearch**.
 
 The release also carries `main.js` and `manifest.json` on their own, for installers such as
 BRAT, or to copy into `<vault>/.obsidian/plugins/local-rest-api-omnisearch/` by hand.

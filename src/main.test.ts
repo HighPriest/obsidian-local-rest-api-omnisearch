@@ -9,7 +9,7 @@ import { FakeOmnisearch } from "./testing/fakeOmnisearch";
 
 const MANIFEST: PluginManifest = {
 	id: "local-rest-api-omnisearch",
-	name: "Local REST API: Omnisearch",
+	name: "Local REST API + Omnisearch",
 	version: "0.1.0",
 	minAppVersion: "1.13.1",
 	description: "",

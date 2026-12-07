@@ -20,7 +20,8 @@ export async function callTool(
 ): Promise<ToolCall> {
 	const result = await findTool(host, name).callback(args);
 	const [content] = result.content;
-	const body = content.type === "text" && !result.isError ? JSON.parse(content.text) : undefined;
+	const body: unknown =
+		content.type === "text" && !result.isError ? JSON.parse(content.text) : undefined;
 	return { result, body };
 }
 

@@ -8,12 +8,12 @@ import { searchNotes } from "./searchNotes";
 export const SEARCH_PATH = "/omnisearch/";
 
 export function registerRoutes(api: LocalRestApiPublicApi, source: OmnisearchSource): void {
-	api.addRoute(SEARCH_PATH).get(async (request, response, next) => {
-		try {
-			response.json(await searchNotes(source, request.query));
-		} catch (error) {
-			sendError(error, response, next);
-		}
+	api.addRoute(SEARCH_PATH).get((request, response, next) => {
+		void searchNotes(source, request.query)
+			.then((body) => {
+				response.json(body);
+			})
+			.catch((error: unknown) => sendError(error, response, next));
 	});
 }
 
