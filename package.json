@@ -1,6 +1,6 @@
 {
 	"name": "local-rest-api-omnisearch",
-	"version": "1.1.0",
+	"version": "1.1.1",
 	"description": "Search the vault with Omnisearch through Local REST API and its MCP server.",
 	"main": "main.js",
 	"private": true,
